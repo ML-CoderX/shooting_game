@@ -17,18 +17,18 @@ $bytes = [IO.File]::ReadAllBytes($playerPath)
 $peOffset = [BitConverter]::ToInt32($bytes,60)
 if ([BitConverter]::ToUInt16($bytes,$peOffset+4) -ne 0x8664) { throw 'Player is not Windows x86-64.' }
 $logPath = Join-Path $projectPath 'player-package.log'
-$process = Start-Process -FilePath $playerPath -ArgumentList @('-siegeQA','-logFile',('"'+$logPath+'"')) -WindowStyle Hidden -PassThru
+$process = Start-Process -FilePath $playerPath -ArgumentList @('-siegeQA','-logFile',('"'+$logPath+'"')) -WindowStyle Normal -PassThru
 if (!$process.WaitForExit(120000)) { $process.Kill(); throw 'Extracted player timed out.' }
 if ($process.ExitCode -ne 0) { throw "Extracted player exited with code $($process.ExitCode)." }
 $checks = @(Get-Content -LiteralPath (Join-Path $testDirectory 'combat-validation.txt'))
 $passCount = @($checks | Where-Object { $_ -like 'PASS *' }).Count
-if ($passCount -ne 30 -or @($checks | Where-Object { $_ -like 'FAIL *' }).Count -gt 0) { throw 'Extracted player did not pass all 30 checks.' }
+if ($passCount -ne 40 -or @($checks | Where-Object { $_ -like 'FAIL *' }).Count -gt 0) { throw 'Extracted player did not pass all 40 checks.' }
 $archiveHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash
 $report = @(
     'PASS packaged Windows player',
     "Archive files verified against build: $($files.Count)",
     'PE machine: 0x8664 (Windows x86-64)',
-    'Extracted executable launched and passed all 30 combat/input/save/restart checks.',
+    'Extracted executable launched and passed all 40 combat/input/save/restart checks.',
     "Archive SHA256: $archiveHash",
     "Archive bytes: $((Get-Item -LiteralPath $archivePath).Length)",
     'The extracted test folder is retained under Builds/PackageCheck-* (ignored by Git).'

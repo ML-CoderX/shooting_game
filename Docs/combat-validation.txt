@@ -1,4 +1,14 @@
 PASS Humanoid pose stays above floor (head 1.66m, foot 0.13m)
+PASS First shot waits for the arm to raise
+PASS A short fire tap is buffered and fires exactly once after raising
+PASS Weapon hand rises visibly (0.31m)
+PASS Both hands remain on the weapon grips
+PASS Firing kicks the weapon and arms back
+PASS Pause freezes the weapon animation
+PASS Recoil settles between shots
+PASS Reload lowers and tilts the weapon
+PASS Held aim raises the weapon again after reload
+PASS Weapon returns to rest after releasing aim/fire
 PASS Spawn target for weapon 0
 PASS Weapon 0 damages target and consumes one round
 PASS Weapon 0 reload completes

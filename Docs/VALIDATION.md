@@ -14,13 +14,13 @@ This file records actual checks, not assumed completion.
 | 10–15 minute run | 610.8 seconds of gameplay; 645.7 seconds including upgrade selection (10:46). |
 | Holds 60 FPS on target hardware | Full-run sample on RTX 3050 Laptop: 143.8 FPS average at a 144 cap, 6.98 ms p95; 2 of 88,643 sampled frames exceeded 16.67 ms. |
 | No console errors | Full-run runtime errors: 0; standalone logs scanned for exceptions, warnings and unsupported shaders. |
-| Windows x86-64 build | Successful DirectX 11 / Mono standalone build; PE machine 0x8664 verified. The ZIP was extracted, all 117 runtime files matched the build, and the extracted executable passed all 30 checks. |
+| Windows x86-64 build | Successful DirectX 11 / Mono standalone build; PE machine 0x8664 verified. The ZIP was extracted, all 117 runtime files matched the build, and the extracted executable passed all 40 checks. |
 | README | Controls, extension points, build and validation commands included. |
 | Playable and fun | Actual combat/progression verified. Subjective enjoyment and human difficulty remain a human acceptance check. |
 
-The objective technical checks pass. A scene-aware virtual controller cannot establish whether a human finds the game fun. This audit does not mark that subjective criterion as verified.
+The baseline objective technical checks pass. The full 12-wave timing and layout measurements below predate the arm-motion and gunner-behavior updates; the update has its own focused verification below. A scene-aware virtual controller cannot establish whether a human finds the game fun. This audit does not mark that subjective criterion as verified.
 
-Release archive: `Builds/NeonSiege-Windows.zip` (34,481,869 bytes). SHA256: `C942FAEB40F64D7EB18F5A1EBEE6ED03C5AB33E40C00FCF4FAB1555D7AB93190`. See `package-validation.txt` and reproduce with `Tools/verify-package.ps1`.
+Release archive: `Builds/NeonSiege-Windows.zip` (35,413,274 bytes). SHA256: `257E6395F78B21838606650FE536663C6127C8F67B1A6FB93B5115D59D230EE8`. See `package-validation.txt` and reproduce with `Tools/verify-package.ps1`.
 
 ## M1 — foundation
 - URP template imported successfully.

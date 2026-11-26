@@ -59,7 +59,7 @@ Settings, input overrides, and high score live in `Application.persistentDataPat
 
 Validation evidence and limitations are recorded in `Docs/VALIDATION.md`. `Docs/normal-run-validation.txt` records a normal-speed controller-driven victory: 12 waves, both bosses and 378 kills in 10:46 including upgrades, averaging 143.8 FPS at 1080p Medium on an RTX 3050 Laptop GPU. `Docs/full-run-validation.txt` is an older accelerated progression test. Neither automation test certifies human difficulty or subjective enjoyment. `Docs/asset-stats.json` records exported mesh triangle counts.
 
-Reproduce the editor progression check with `Tools/unity.ps1 -Method NeonSiege.Editor.RunValidation.FullRun -Log full-run.log -Play`. Launch the executable with `-siegeQA` for combat/input/save/asset checks, or `-siegePerf` for a 1080p, 24-enemy performance sample. These modes quit automatically and write reports beside the executable. Performance mode uses an invulnerable stationary operator and uncapped rendering; it is not a full-run benchmark.
+Reproduce the editor progression check with `Tools/unity.ps1 -Method NeonSiege.Editor.RunValidation.FullRun -Log full-run.log -Play`. Launch the executable visibly with `-siegeQA` for combat/input/save/asset and arm-motion checks, or `-siegePerf` for a 1080p, 24-enemy performance sample. These modes quit automatically and write reports beside the executable. Performance mode uses an invulnerable stationary operator and uncapped rendering; it is not a full-run benchmark.
 
 `Tools/verify-player.ps1 -Mode QA -Show` runs the visible standalone checks and copies their report into `Docs`. Use `-Mode Perf` for the stress benchmark, `-Mode Run` for a normal-speed virtual-controller playtest, or `-Mode Layout` for actual 1920Ã—1080 and 2560Ã—1080 render-target checks. Run these separately so they do not compete for GPU time. Run mode preserves health, damage, wave settings and game time, uses normal input actions, and restores the saved profile when it finishes. Its scene-aware automated aiming is not a human difficulty assessment.
 
@@ -67,10 +67,18 @@ Reproduce the editor progression check with `Tools/unity.ps1 -Method NeonSiege.E
 
 ## Art and playtest TODOs
 
-- Refine the procedural rigid-weight character animation and weapon poses. Idle/run/reload use the custom rigs; death currently uses a particle burst and immediate pool return instead of the exported death clip.
+- Refine the procedural rigid-weight character animation. WeaponPose now raises the weapon and both arms before firing, follows camera pitch, applies shot recoil, lowers/tilts for reload, and returns to rest. Idle/run/reload use the custom rigs; death currently uses a particle burst and immediate pool return instead of the exported death clip.
 - Replace the synthesized sound palette and short music loop if a richer audio identity is desired.
 - Human-playtest difficulty, weapon feel and replayability. The normal-speed automated run verifies completion and the 10â€“15 minute duration target; subjective fun remains a human acceptance check.
 - Verify physical Xbox controller feel; automated input checks use a virtual gamepad.
 - Enemy meshes are under 1,400 triangles and capped at 24 concurrent actors; separate mesh LODs are not included.
 
 No third-party character, weapon or audio downloads were used. Unity's bundled Liberation Sans font retains its included license. Generated assets and code are supplied for this project; Unity/Blender retain their own software licenses.
+
+### Weapon motion
+
+Fire or aim raises the operator’s weapon over about 0.16 seconds. A quick fire tap is buffered until the arms are ready; held fire then uses the weapon’s normal firing cadence. The arms follow the camera’s aim, both hands grip the raised weapon, and each shot applies visible kickback. Releasing fire/aim returns the weapon to rest after a short hold. Reload lowers and tilts the gun. Pausing freezes the pose. `WeaponPose.cs` applies this upper-body motion after the locomotion Animator, preserving the walking/running leg animation.
+
+### Ranged enemy behavior
+
+Gunners approach distant players, strafe around nine metres when they have a clear shot, and pursue around cover when sight is blocked. Their body faces the player independently of their travel direction, and firing waits until they have turned toward the target. Bolts and muzzle flashes originate in front of the robot. Run `Tools/verify-player.ps1 -Mode GunnerQA` for the 13 pursuit, facing, firing, cover and pool-reuse regression checks.

@@ -1,0 +1,13 @@
+PASS Gunner spawns on a valid approach path
+PASS Distant gunner advances toward the player
+PASS Gunner reaches combat range (9.17m)
+PASS Gunner keeps moving while strafing at combat range
+PASS Ready gunner cannot fire through its back while facing away
+PASS Gunner turns back toward the player and resumes firing
+PASS Gunner reacquires a player who crosses behind it
+PASS All 7 observed shots face the target and originate in front of the robot
+PASS Gunner spawns for cover-pursuit check
+PASS Blocked gunner pursues around cover instead of stopping at firing distance
+PASS Gunner never fires through solid cover
+PASS Pool reuse restores normal melee navigation rotation
+PASS Pool reuse restores gunner aiming and strafe settings

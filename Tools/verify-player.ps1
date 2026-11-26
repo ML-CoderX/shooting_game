@@ -1,12 +1,13 @@
-param([ValidateSet('QA','Perf','Run','Layout')][string]$Mode='QA',[switch]$Show)
+param([ValidateSet('QA','Perf','Run','Layout','GunnerQA')][string]$Mode='QA',[switch]$Show)
 $projectPath = Split-Path $PSScriptRoot -Parent
 $playerPath = Join-Path $projectPath 'Builds\Windows\NeonSiege.exe'
 if (!(Test-Path -LiteralPath $playerPath)) { throw 'Build the Windows player first.' }
-$reportName = switch ($Mode) { 'QA' {'combat-validation.txt'} 'Perf' {'performance.txt'} 'Run' {'normal-run-validation.txt'} 'Layout' {'layout-validation.txt'} }
+$reportName = switch ($Mode) { 'GunnerQA' {'gunner-validation.txt'} 'QA' {'combat-validation.txt'} 'Perf' {'performance.txt'} 'Run' {'normal-run-validation.txt'} 'Layout' {'layout-validation.txt'} }
 $reportPath = Join-Path $projectPath ('Builds\Windows\' + $reportName)
 $logPath = Join-Path $projectPath ('player-' + $Mode.ToLowerInvariant() + '.log')
 $flag = '-siege' + $Mode
-$testWindowStyle = if ($Show -or $Mode -ne 'QA') { 'Normal' } else { 'Hidden' }
+# Pose/render and virtual-input checks require a visible player window.
+$testWindowStyle = 'Normal'
 $testStarted = Get-Date
 $testProcess = Start-Process -FilePath $playerPath -ArgumentList @($flag,'-logFile',('"' + $logPath + '"')) -WindowStyle $testWindowStyle -PassThru
 $timeout = if ($Mode -eq 'Run') { 1500000 } else { 120000 }
